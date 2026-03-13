@@ -29,14 +29,14 @@ FILE(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/toppra)
 generate_export_header(toppra
   EXPORT_FILE_NAME toppra/export.hpp
   #INCLUDE_GUARD_NAME TOPPRA_EXPORT_HPP # CMake >= 3.11 only
-  )
+)
 target_include_directories(toppra PUBLIC
   $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
   $<INSTALL_INTERFACE:include>
   ${qpOASES_INCLUDE_DIRS}
   ${GLPK_INCLUDE_DIRS}
-  )
+)
 foreach(solver qpOASES GLPK)
   if(BUILD_WITH_${solver})
     target_compile_definitions(toppra PRIVATE -DBUILD_WITH_${solver})
@@ -48,22 +48,22 @@ if(BUILD_WITH_PINOCCHIO)
   target_compile_options(toppra PRIVATE -DBUILD_WITH_PINOCCHIO)
   target_link_libraries(toppra PUBLIC pinocchio::pinocchio)
 endif()
-if (TOPPRA_DEBUG_ON)
+if(TOPPRA_DEBUG_ON)
   target_compile_definitions(toppra PRIVATE TOPPRA_DEBUG_ON)
 endif()
-if (TOPPRA_WARN_ON)
+if(TOPPRA_WARN_ON)
   target_compile_definitions(toppra PRIVATE TOPPRA_WARN_ON)
 endif()
-if (OPT_MSGPACK)
+if(OPT_MSGPACK)
   target_compile_definitions(toppra PRIVATE TOPPRA_OPT_MSGPACK)
 endif()
 
-if (${EIGEN3_VERSION_STRING} VERSION_LESS 3.3) 
-  target_compile_definitions     (toppra PUBLIC ${EIGEN3_DEFINITIONS} ) 
-  target_include_directories (toppra PUBLIC ${EIGEN3_INCLUDE_DIRS} ) 
-else (${EIGEN3_VERSION_STRING} VERSION_LESS 3.3) 
-  target_link_libraries(toppra PUBLIC Eigen3::Eigen) 
-endif (${EIGEN3_VERSION_STRING} VERSION_LESS 3.3) 
+# if (${EIGEN3_VERSION_STRING} VERSION_LESS 3.3) 
+#   target_compile_definitions     (toppra PUBLIC ${EIGEN3_DEFINITIONS} ) 
+#   target_include_directories (toppra PUBLIC ${EIGEN3_INCLUDE_DIRS} ) 
+# else (${EIGEN3_VERSION_STRING} VERSION_LESS 3.3) 
+#   target_link_libraries(toppra PUBLIC Eigen3::Eigen) 
+# endif (${EIGEN3_VERSION_STRING} VERSION_LESS 3.3) 
 
 install(TARGETS toppra EXPORT toppra::toppra
   DESTINATION lib)

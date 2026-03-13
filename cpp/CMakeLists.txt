@@ -50,8 +50,8 @@ if(BUILD_WITH_GLPK)
 endif(BUILD_WITH_GLPK)
 
 add_subdirectory(src)
-add_subdirectory(doc)
-add_subdirectory(bindings)
+# add_subdirectory(doc)
+# add_subdirectory(bindings)
 
 if(BUILD_TESTS)
 
