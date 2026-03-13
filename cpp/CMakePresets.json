@@ -7,6 +7,8 @@
             "cacheVariables": {
                 "BUILD_TESTS": "OFF",
                 "PYTHON_BINDINGS": "OFF",
+                "BUILD_WITH_GLPK": "ON",
+                "BUILD_WITH_qpOASES": "ON",
                 "BUILD_WITH_PINOCCHIO": "ON"
             }
         },

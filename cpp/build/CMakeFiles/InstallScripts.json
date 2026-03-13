@@ -1,8 +1,0 @@
-{
-	"InstallScripts" : 
-	[
-		"/Users/ravikumarshah/spacewalk/projects/kepler/toppra/cpp/build/cmake_install.cmake",
-		"/Users/ravikumarshah/spacewalk/projects/kepler/toppra/cpp/build/src/cmake_install.cmake"
-	],
-	"Parallel" : false
-}
